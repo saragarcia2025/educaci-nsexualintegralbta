@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Imágenes</title>
+  <link rel="stylesheet" href="estilos.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <h1>Galería de Imágenes</h1>
+  </header>
+
+<div class="botones-secciones">
+  <a href="audios.html" class="boton">Audios</a>
+  <a href="index.html" class="boton">Home</a>
+</div>
+
+  <section class="intro-emociones">
+  <div class="texto-intro">
+    <p class="frase-destacada">“Lo que sentimos no siempre se dice, pero se nota.”</p>
+    <p>En cada foto hay un pedazo de eso que intentamos esconder: lo bonito, lo incómodo, lo real.</p>
+    <p><strong>Todo lo que sentimos</strong> y a veces no sabemos cómo contar, vive en <span class="resalte">esta galería.</span></p>
+  </div>
+</section>
+
+
+<section class="galeria-vertical">
+  <!-- Sección Ira -->
+  <div class="bloque rojo">
+    <h3>Ira</h3>
+    <div class="imagenes">
+      <img src="descarga (1).jpeg" alt="Ira 1">
+      <img src="descarga (2).jpeg" alt="Ira 2">
+      <img src="descarga (3).jpeg" alt="Ira 3">
+    </div>
+  </div>
+
+  <!-- Sección Tristeza -->
+  <div class="bloque azul">
+    <h3>Tristeza</h3>
+    <div class="imagenes">
+      <img src="descarga (4).jpeg" alt="Tristeza 1">
+      <img src="descarga (5).jpeg" alt="Tristeza 2">
+      <img src="descarga (7).jpeg" alt="Tristeza 3">
+    </div>
+  </div>
+
+  <!-- Sección Amor -->
+  <div class="bloque rosa">
+    <h3>Amor</h3>
+    <div class="imagenes">
+      <img src="descarga 8.jpeg" alt="Amor 1">
+      <img src="descarga 9.jpeg" alt="Amor 2">
+      <img src="oso cariñoO.jpeg" alt="Amor 3">
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox para mostrar imágenes en grande -->
+<div id="lightbox" class="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" src="" alt="Imagen ampliada">
+</div>
+
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.querySelector('.lightbox .close');
+
+  document.querySelectorAll('.imagenes img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.style.display = 'none';
+    }
+  });
+</script>
+
+<footer class="footer">
+  <div class="footer-contenido">
+    <div class="footer-seccion">
+      <h3>Proyecto de Grado</h3>
+      <p><strong>Educación Sexual Integral en las universidades bogotanas</strong></p>
+      <p>📧 educacionsexualintegral5@gmail.com</p>
+    </div>
+
+    <div class="footer-seccion">
+      <h3>Integrantes</h3>
+      <p>Sara García</p>
+      <p>Santiago Ramírez</p>
+      <p>Catalina García</p>
+      <p>Mauricio Rodríguez</p>
+      <p>Angie Mejía</p>
+    </div>
+
+    <div class="footer-seccion">
+      <h3>Créditos</h3>
+      <p>Facultad de Sociedad, Cultura y Creatividad <br>
+        Escuela de Comunicación, Artes Visuales y Digitales</p>
+      <p>Universidad Institución Universitaria Politécnico Grancolombiano</p>
+    </div>
+  </div>
+  <br>
+  <p>© 2025 Repositorio Proyecto de Grado - Todos los derechos reservados</p>
+</footer>
+</body>
+</html>
